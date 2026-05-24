@@ -30,14 +30,9 @@ body {
   font-family: 'EB Garamond', serif;
   overflow: hidden;
   height: 100dvh;
-  cursor: none;
+  /* cursor: none; — УБРАЛИ, теперь стандартная стрелка */
 }
-body.scrollable { overflow-y: auto; overflow-x: hidden; cursor: none; }
-
-/* ========== CUSTOM CURSOR ========== */
-#cursor-dot { position: fixed; width: 5px; height: 5px; background: var(--gleam); border-radius: 50%; pointer-events: none; z-index: 10000; transform: translate(-50%, -50%); transition: transform .08s; mix-blend-mode: screen; }
-#cursor-ring { position: fixed; width: 38px; height: 38px; border: 1px solid rgba(212,168,85,.4); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); }
-#cursor-trail { position: fixed; width: 120px; height: 120px; background: radial-gradient(circle, rgba(212,168,85,.06) 0%, transparent 70%); pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); border-radius: 50%; }
+body.scrollable { overflow-y: auto; overflow-x: hidden; }
 
 /* ========== СТАРОЕ ЗВЁЗДНОЕ ПОЛЕ (фон) ========== */
 #starfield { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
@@ -95,7 +90,7 @@ body.scrollable { overflow-y: auto; overflow-x: hidden; cursor: none; }
 @keyframes hint { 0%,100% { opacity: .25; } 50% { opacity: .8; } }
 @keyframes fadeUp { 0% { opacity: 0; transform: translateY(14px); } 100% { opacity: 1; transform: translateY(0); } }
 
-/* ========== INVITATION (основная часть) ========== */
+/* ========== INVITATION ========== */
 #invitation {
   position: fixed;
   inset: 0;
@@ -133,7 +128,7 @@ body.scrollable { overflow-y: auto; overflow-x: hidden; cursor: none; }
 .reveal-delay-2 { transition-delay: .2s; }
 .reveal-delay-3 { transition-delay: .35s; }
 
-/* ========== HERO (без изменений) ========== */
+/* ========== HERO ========== */
 #hero { position: relative; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: var(--deep); }
 #hero-canvas { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 #hero::before { content: ''; position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(212,168,85,.04) 0%, transparent 75%); }
@@ -273,7 +268,7 @@ body.scrollable { overflow-y: auto; overflow-x: hidden; cursor: none; }
   box-shadow: 0 0 12px rgba(212,168,85,.3);
 }
 
-/* ========== TIMER (сокращён, без изменений) ========== */
+/* ========== TIMER ========== */
 .timer-section { position: relative; overflow: hidden; }
 .timer-bg { position: absolute; inset: 0; background: var(--surface); border-top: 1px solid rgba(212,168,85,.12); border-bottom: 1px solid rgba(212,168,85,.12); }
 .timer-bg::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212,168,85,.07) 0%, transparent 60%), radial-gradient(ellipse 60% 40% at 50% 100%, rgba(212,168,85,.04) 0%, transparent 60%); }
@@ -296,7 +291,7 @@ body.scrollable { overflow-y: auto; overflow-x: hidden; cursor: none; }
 .arc-ring svg { overflow: visible; }
 .arc-ring-label { font-family: 'Cinzel', serif; font-size: .36rem; letter-spacing: .35em; color: var(--sand); opacity: .35; text-transform: uppercase; }
 
-/* ========== ДРУГИЕ СЕКЦИИ (программа, карта, закрытие) ========== */
+/* ========== ДРУГИЕ СЕКЦИИ ========== */
 .program-wrap { padding: 0 0 64px; }
 .prog-timeline { position: relative; display: flex; flex-direction: column; }
 .prog-timeline::before { content: ''; position: absolute; left: 76px; top: 10px; bottom: 10px; width: 1px; background: linear-gradient(to bottom, transparent, rgba(212,168,85,.35) 15%, rgba(212,168,85,.35) 85%, transparent); }
@@ -358,7 +353,7 @@ body.scrollable { overflow-y: auto; overflow-x: hidden; cursor: none; }
   font-family: 'EB Garamond', serif;
   font-size: 1.2rem;
   color: var(--gold);
-  cursor: none;
+  cursor: pointer;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.5s, box-shadow 0.3s, transform 0.15s;
@@ -377,11 +372,8 @@ body.scrollable { overflow-y: auto; overflow-x: hidden; cursor: none; }
 </head>
 <body>
 
-<div id="cursor-trail"></div>
-<div id="cursor-ring"></div>
-<div id="cursor-dot"></div>
 <canvas id="starfield"></canvas>
-<canvas id="heartCanvas"></canvas> <!-- Новый холст для формирования сердца -->
+<canvas id="heartCanvas"></canvas>
 
 <!-- GATE -->
 <div id="gate">
@@ -483,30 +475,24 @@ body.scrollable { overflow-y: auto; overflow-x: hidden; cursor: none; }
 <iframe id="yt-frame" style="position:fixed;bottom:-400px;left:-400px;width:1px;height:1px;opacity:0;" src="https://www.youtube.com/embed/ivrumxRUz_Y?enablejsapi=1&autoplay=0&controls=0&loop=1&playlist=ivrumxRUz_Y"></iframe>
 
 <script>
-// ========== CURSOR, STARFIELD, CANVAS (как в оригинале) ==========
-const dot = document.getElementById('cursor-dot'), ring = document.getElementById('cursor-ring'), trail = document.getElementById('cursor-trail');
-let mx=0,my=0,rx=0,ry=0,tx=0,ty=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
-(function cursorAnim(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; tx+=(mx-tx)*.06; ty+=(my-ty)*.06; trail.style.left=tx+'px'; trail.style.top=ty+'px'; requestAnimationFrame(cursorAnim); })();
-
-// Звёздное поле (фон)
+// ========== ЗВЁЗДНОЕ ПОЛЕ (фон) ==========
 (function(){const c=document.getElementById('starfield'),ctx=c.getContext('2d');let W,H,stars=[];function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
 window.addEventListener('resize',resize);resize();
 for(let i=0;i<280;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2,a:Math.random(),da:(Math.random()-.5)*.004,speed:Math.random()*.08+.01});
 function draw(){ctx.clearRect(0,0,W,H);stars.forEach(s=>{s.y-=s.speed;s.a+=s.da;if(s.a>1)s.da=-Math.abs(s.da);if(s.a<0)s.da=Math.abs(s.da);if(s.y<-2){s.y=H+2;s.x=Math.random()*W;}ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(240,204,120,${s.a*.6})`;ctx.fill();});requestAnimationFrame(draw);}
 draw();})();
 
-// ========== НОВАЯ АНИМАЦИЯ: ЗВЁЗДЫ ФОРМИРУЮТ СЕРДЦЕ ==========
+// ========== АНИМАЦИЯ ЗВЁЗД → СЕРДЦЕ ==========
 (function heartConstellation() {
   const canvas = document.getElementById('heartCanvas');
   const ctx = canvas.getContext('2d');
   let W, H;
   let particles = [];
   let targets = [];
-  let animationProgress = 0; // 0..1
+  let animationProgress = 0;
   let animating = true;
   let animationStart = null;
-  const DURATION = 5000; // 5 секунд на формирование сердца
+  const DURATION = 5000;
 
   function resize() {
     W = canvas.width = window.innerWidth;
@@ -515,19 +501,14 @@ draw();})();
   }
   window.addEventListener('resize', resize);
 
-  // Функция для получения точек сердца (параметрическое уравнение)
   function getHeartPoints(numPoints) {
     const points = [];
-    // Для красивого сердца используем параметризацию
     for (let i = 0; i < numPoints; i++) {
       const t = (i / numPoints) * Math.PI * 2;
-      // Уравнение сердца: x = 16 * sin(t)^3, y = 13cos(t) - 5 cos(2t) - 2cos(3t) - cos(4t)
-      // Масштабируем под размер экрана
       const scaleX = W * 0.22;
       const scaleY = H * 0.22;
       let x = 16 * Math.pow(Math.sin(t), 3);
       let y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
-      // Центрируем
       let px = W/2 + x * scaleX;
       let py = H/2 - y * scaleY;
       points.push({ x: px, y: py });
@@ -539,7 +520,6 @@ draw();})();
     const numParticles = 600;
     particles = [];
     targets = getHeartPoints(numParticles);
-    // Изначально частицы разбросаны случайно по экрану
     for (let i = 0; i < numParticles; i++) {
       particles.push({
         x: Math.random() * W,
@@ -561,17 +541,13 @@ draw();})();
     if (!animating) return;
     const elapsed = currentTime - animationStart;
     let t = Math.min(1, elapsed / DURATION);
-    // easing: кубическая смягчённость
     t = 1 - Math.pow(1 - t, 3);
     animationProgress = t;
-
     for (let p of particles) {
       p.x = p.x * (1 - t) + p.tx * t;
       p.y = p.y * (1 - t) + p.ty * t;
     }
-    if (t >= 1) {
-      animating = false;
-    }
+    if (t >= 1) animating = false;
   }
 
   function draw() {
@@ -580,18 +556,15 @@ draw();})();
     for (let p of particles) {
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      // Свечение
       const intensity = 0.5 + 0.5 * Math.sin(performance.now() * 0.003 + p.phase);
       const alpha = Math.min(p.alpha * (0.6 + animationProgress * 0.8), 0.9);
       ctx.fillStyle = `rgba(240, 204, 120, ${alpha * intensity})`;
       ctx.fill();
-      // внешнее свечение
       ctx.shadowBlur = 8;
       ctx.shadowColor = '#f0cc78';
       ctx.fill();
       ctx.shadowBlur = 0;
     }
-    // дополнительное свечение для центра сердца (опционально)
     if (animationProgress > 0.8) {
       const grad = ctx.createRadialGradient(W/2, H/2 - H*0.05, 10, W/2, H/2 - H*0.05, 80);
       grad.addColorStop(0, 'rgba(240,204,120,0.15)');
@@ -611,7 +584,7 @@ draw();})();
   requestAnimationFrame(animate);
 })();
 
-// ========== ОСТАЛЬНАЯ ЛОГИКА (календарь, таймер, переходы) ==========
+// ========== КАЛЕНДАРЬ ==========
 let animationStarted = false;
 function buildCalendarGrid() {
   const container = document.getElementById('dynamicCalendarDays');
@@ -658,6 +631,7 @@ const calendarObserver = new IntersectionObserver((entries) => {
 const calendarContainer = document.getElementById('calendarContainer');
 if (calendarContainer) calendarObserver.observe(calendarContainer);
 
+// ========== ТАЙМЕР ==========
 const TARGET = new Date(2026, 5, 25, 12, 0, 0).getTime();
 const ARC_MAX = { d: 365, h: 24, m: 60, s: 60 };
 const ARC_COLORS = ['#d4a855', '#e8b860', '#c49040', '#f0cc78'];
@@ -699,7 +673,7 @@ function updateTimer() {
   });
 }
 
-// ========== ДРУГИЕ CANVAS (gate, hero, venue) ==========
+// ========== ДРУГИЕ CANVAS ==========
 (function gateCanvas(){const c=document.getElementById('gate-canvas'),ctx=c.getContext('2d');let W,H,nodes=[];function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}window.addEventListener('resize',resize);resize();class Node{constructor(){this.reset();}reset(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.35;this.vy=(Math.random()-.5)*.35;this.r=Math.random()*1.5+.3;this.a=Math.random()*.6+.2;}update(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>W)this.vx*=-1;if(this.y<0||this.y>H)this.vy*=-1;}draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(212,168,85,${this.a})`;ctx.fill();}}for(let i=0;i<80;i++)nodes.push(new Node());function frame(){ctx.clearRect(0,0,W,H);for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,dist=Math.hypot(dx,dy);if(dist<110){ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);ctx.strokeStyle=`rgba(212,168,85,${(1-dist/110)*.12})`;ctx.lineWidth=.5;ctx.stroke();}}nodes.forEach(n=>{n.update();n.draw();});requestAnimationFrame(frame);}frame();})();
 
 (function heroCanvas(){const c=document.getElementById('hero-canvas'),ctx=c.getContext('2d');let W,H,t=0,lines=[];function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;ctx.setTransform(1,0,0,1,0,0);}window.addEventListener('resize',resize);resize();class Line{constructor(i){this.i=i;this.y=H*((i+.5)/18);this.amp=26+Math.random()*32;this.freq=.003+Math.random()*.0035;this.phase=Math.random()*Math.PI*2;this.speed=.004+Math.random()*.007;this.alpha=.06+Math.random()*.1;}draw(t){ctx.beginPath();for(let x=0;x<=W;x+=3){const y=this.y+Math.sin(x*this.freq+this.phase+t*this.speed)*this.amp+Math.sin(x*this.freq*2.1+t*this.speed*.7)*this.amp*.35;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}const g=ctx.createLinearGradient(0,0,W,0);g.addColorStop(0,'transparent');g.addColorStop(.3,`rgba(212,168,85,${this.alpha})`);g.addColorStop(.5,`rgba(240,204,120,${this.alpha*1.6})`);g.addColorStop(.7,`rgba(212,168,85,${this.alpha})`);g.addColorStop(1,'transparent');ctx.strokeStyle=g;ctx.lineWidth=.9;ctx.stroke();}}for(let i=0;i<18;i++)lines.push(new Line(i));function frame(){ctx.clearRect(0,0,W,H);t++;lines.forEach(l=>l.draw(t));requestAnimationFrame(frame);}frame();})();
@@ -712,7 +686,7 @@ function initReveal() {
   els.forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight * .92) el.classList.add('in'); else obs.observe(el); });
 }
 
-// ========== ПЕРЕХОД: ГЕЙТ -> ПРИГЛАШЕНИЕ (без видео) ==========
+// ========== ПЕРЕХОД: ГЕЙТ -> ПРИГЛАШЕНИЕ ==========
 const gateEl = document.getElementById('gate');
 const invEl = document.getElementById('invitation');
 let transitionStarted = false;
